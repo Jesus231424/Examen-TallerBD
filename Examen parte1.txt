@@ -1,0 +1,159 @@
+MySQL Shell 8.0.44
+
+Copyright (c) 2016, 2025, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  JS > \sql
+Switching to SQL mode... Commands end with ;
+ MySQL  SQL > \connect --mc root@localhost
+Creating a Classic session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 14
+Server version: 8.0.44 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > Create database tbd_exa1
+                               -> ;
+Query OK, 1 row affected (0.0178 sec)
+ MySQL  localhost:3306 ssl  SQL > \use tbd_exa1
+Default schema set to `tbd_exa1`.
+Fetching global names, object names from `tbd_exa1` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table libro(IDLibro int key autoincrement not null,
+                                         -> Namelibro varchar(50), not null,
+                                         -> ;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'autoincrement not null,
+Namelibro varchar(50), not null,' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table libro(IDLibro int key autoincrement not null,  Namelibro varchar(50) not null,  ;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'autoincrement not null,  Namelibro varchar(50) not null,' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > create table libro(IDLibro int key autoincrement not null,  Namelibro varchar(50) not null,
+                                         -> Editorial varchar(50);
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'autoincrement not null,  Namelibro varchar(50) not null,
+Editorial varchar(50)' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > CREATE TABLE Libro(IDLibro int key autoincrement not null,
+                                         -> NameLibro varchar(50),
+                                         -> Editorial varchar(50);
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'autoincrement not null,
+NameLibro varchar(50),
+Editorial varchar(50)' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > CREATE TABLE Libro(
+                                         -> IDLibro int not nul auto_increment,
+                                         -> NameLibro Varchar(50)
+                                         -> ,
+                                         -> Editorial varchar(50),
+                                         -> Primary key (IDLibro);
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'nul auto_increment,
+NameLibro Varchar(50)
+,
+Editorial varchar(50),
+Primary key (' at line 2
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > CREATE TABLE Libro(  IDLibro int not null auto_increment, NameLibro Varchar(50) , Editorial varchar(50), Primary key (IDLibro);
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > CREATE TABLE Libro(  IDLibro int not null auto_increment, NameLibro Varchar(50) , Editorial varchar(50), Primary key (IDLibro));
+Query OK, 0 rows affected (0.1001 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > select * from Libro;
+Empty set (0.0228 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > CREATE TABLE Colegio(
+                                         -> IDColegio key int not null auto_increment, NombreColegio varchar(60));
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'key int not null auto_increment, NombreColegio varchar(60))' at line 2
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Create table Colegio(
+                                         -> IDColegio INT not null auto_increment,
+                                         -> NombreColegio Varchar(60),
+                                         -> Primary key(IDColegio));
+Query OK, 0 rows affected (0.0238 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Create table Profesor(
+                                         -> IDProfesor INT not null auto_increment,
+                                         -> NombreProfesor varchar(50),
+                                         -> Primary key (IDProfesor));
+Query OK, 0 rows affected (0.0201 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Create Table Prestamo(
+                                         -> IDPrestamo INT not null auto_increment,
+                                         -> IDColegio INT,
+                                         -> IDProfesor INT,
+                                         -> Asignatura varchar(50),
+                                         -> Aula varchar(50),
+                                         -> Curso varchar(50),
+                                         -> Fecha_Prestamo DATE,
+                                         -> IDLibro INT,
+                                         -> Primary key (IDPrestamo);
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 10
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Create Table Prestamo( IDPrestamo INT not null auto_increment, IDColegio INT, IDProfesor INT, Asignatura varchar(50),  Aula varchar(50), Curso varchar(50), Fecha_Prestamo DATE, IDLibro INT, Primary key (IDPrestamo));
+Query OK, 0 rows affected (0.0301 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Insert into Profesor(Nombreprofesor) Values("Juan Perez"),("Alicia Garcia"),("Andres Fernandez"),"Juan Mendez");
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '"Juan Mendez")' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Insert into Profesor(Nombreprofesor) Values("Juan Perez"),("Alicia Garcia"),("Andres Fernandez"),("Juan Mendez");
+Query OK, 4 rows affected (0.0312 sec)
+
+Records: 4  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Insert Into Colegio(NombreColegio) Values ("C.P Cervantes"), ("C.P Quevedo");
+Query OK, 2 rows affected (0.0205 sec)
+
+Records: 2  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > desc libro;
++-----------+-------------+------+-----+---------+----------------+
+| Field     | Type        | Null | Key | Default | Extra          |
++-----------+-------------+------+-----+---------+----------------+
+| IDLibro   | int         | NO   | PRI | NULL    | auto_increment |
+| NameLibro | varchar(50) | YES  |     | NULL    |                |
+| Editorial | varchar(50) | YES  |     | NULL    |                |
++-----------+-------------+------+-----+---------+----------------+
+3 rows in set (0.0115 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Insert into Libro (,NameLibro,Editorial) Values("Aprender y enseñar en educacion infantil"),("Grao");
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',NameLibro,Editorial) Values("Aprender y enseñar en educacion infantil"),("Grao' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Insert into Libro (NameLibro,Editorial) Values("Aprender y enseñar en educacion infantil"),("Grao");
+ERROR: 1136 (21S01): Column count doesn't match value count at row 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Insert into Libro (NameLibro,Editorial) Values("Aprender y enseñar en educacion infantil","Graos");
+Query OK, 1 row affected (0.0112 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Insert into Libro (NameLibro,Editorial) Values ("Preescolar Rubio,N56","Tecnicas Rubio"),("Educacion InfantilN9","Prentice Hall"),("Saber educar: guia para Padres y Profesores"),"Temas de Hoy");
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '"Temas de Hoy")' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Insert into Libro (NameLibro,Editorial) Values ("Preescolar Rubio,N56","Tecnicas Rubio"),("Educacion InfantilN9","Prentice Hall"),("Saber educar: guia para Padres y Profesores"),("Temas de Hoy");
+ERROR: 1136 (21S01): Column count doesn't match value count at row 3
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Insert into Libro (NameLibro,Editorial) Values ("Preescolar Rubio,N56","Tecnicas Rubio"),("Educacion InfantilN9","Prentice Hall"),("Saber educar: guia para Padres y Profesores","Temas de Hoy");
+Query OK, 3 rows affected (0.0241 sec)
+
+Records: 3  Duplicates: 0  Warnings: 0
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > desc Prestamo;
++----------------+-------------+------+-----+---------+----------------+
+| Field          | Type        | Null | Key | Default | Extra          |
++----------------+-------------+------+-----+---------+----------------+
+| IDPrestamo     | int         | NO   | PRI | NULL    | auto_increment |
+| IDColegio      | int         | YES  |     | NULL    |                |
+| IDProfesor     | int         | YES  |     | NULL    |                |
+| Asignatura     | varchar(50) | YES  |     | NULL    |                |
+| Aula           | varchar(50) | YES  |     | NULL    |                |
+| Curso          | varchar(50) | YES  |     | NULL    |                |
+| Fecha_Prestamo | date        | YES  |     | NULL    |                |
+| IDLibro        | int         | YES  |     | NULL    |                |
++----------------+-------------+------+-----+---------+----------------+
+8 rows in set (0.0038 sec)
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > i
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Insert int Prestamo (IDColegio,IdProfesor,Asignatura,Aula,Curso,Fecha_Prestamo,IDLibro) Values
+                                         -> (1,1,"Pensamiento Logico","1.A01","1er Grado",2010-09-09,1),
+                                         -> (1,1,"Escritura","1.A01","1er Grado","2010-05-05),
+                                         ->
+                                         -> ;
+                                         "> ;
+                                         "> ;;
+                                         "> |
+                                         ">
+                                         "> ");
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'int Prestamo (IDColegio,IdProfesor,Asignatura,Aula,Curso,Fecha_Prestamo,IDLibro)' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Insert into prestamo (IDColegio,IDprofesor,Asignatura, Aula, Curso, Fecha_Prestamo, IDLibro) Values
+                                         -> (1,1,"Pensamiento Logico","1.A01","1er Grado","2010-09-09",1),
+                                         -> (1,1, "Escritura","1.A01","1er Grado","2010-05-05",2),
+                                         -> (1,1,"Pensamiento Numerico",1.A01","1er grado","2010-05-05",1),
+                                         -> (1,2,"Pensamiento Espacial, Temporal y Casual", "1.B01","1er Grado","2010-06-06",3),
+                                         -> (1,2,"Pensamiento Numerico", "1.B01","1er Grado", "2010-06-06",1),
+                                         -> (1,3,"Escritura","1.A01","2do Grado","2010-09-09",1),
+                                         -> (1,3,"Ingles","1.A01","2do Grado", "2010-05-05",4),
+                                         -> (2,4,"Pensamiento Logico","2.B01","1er Grado", "2010-12-18",4),
+                                         -> (2,4,"Pensamiento Numerico","2.B01","1er Grado","2010-06-05",1);
+                                         "> );
+                                         "> );
+                                         "> ");
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'A01","1er grado","2010-05-05",1),
+(1,2,"Pensamiento Espacial, Temporal y Casual"' at line 4
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL > Insert into prestamo (IDColegio,IDprofesor,Asignatura, Aula, Curso, Fecha_Prestamo, IDLibro) Values (1,1,"Pensamiento Logico","1.A01","1er Grado","2010-09-09",1), (1,1, "Escritura","1.A01","1er Grado","2010-05-05",2), (1,1,"Pensamiento Numerico",1.A01","1er grado","2010-05-05",1), (1,2,"Pensamiento Espacial. Temporal y Casual", "1.B01","1er Grado","2010-06-06",3), (1,2,"Pensamiento Numerico", "1.B01","1er Grado", "2010-06-06",1), (1,3,"Escritura","1.A01","2do Grado","2010-09-09",1), (1,3,"Ingles","1.A01","2do Grado", "2010-05-05",4), (2,4,"Pensamiento Logico","2.B01","1er Grado", "2010-12-18",4), (2,4,"Pensamiento Numerico","2.B01","1er Grado","2010-06-05",1);
+                                         "> ");
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'A01","1er grado","2010-05-05",1), (1,2,"Pensamiento Espacial. Temporal y Casual"' at line 1
+ MySQL  localhost:3306 ssl  tbd_exa1  SQL >
